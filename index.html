@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aha! / Jira Progress Sync — Portfolio Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  :root {
+    --bg: #68c7ff;
+    --surface: #7dcfff;
+    --surface2: #92d8ff;
+    --surface3: #a7e0ff;
+    --border: #4db8f5;
+    --border-strong: #35a8ee;
+    --text: #003c6b;
+    --text-muted: #1a5a8a;
+    --text-dim: #2e6e9e;
+    --pink: #F0B8CC;
+    --pink-light: #F8D0DF;
+    --pink-bg: #f5c8d8;
+    --pink-border: #ECA8C0;
+    --green: #3a9e6e;
+    --green-bg: #a8ddc0;
+    --green-border: #68c098;
+    --amber: #b07010;
+    --amber-bg: #f0d888;
+    --amber-border: #c89830;
+    --red: #c04040;
+    --red-bg: #f0a8a8;
+    --red-border: #c85858;
+    --purple: #7c5cbf;
+    --purple-bg: #d8ccf0;
+    --purple-border: #a890d8;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Poppins', sans-serif;
+    --radius: 8px;
+    --radius-lg: 14px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.6; min-height: 100vh; }
+
+  /* ── Hero ── */
+  .hero { padding: 72px 24px 56px; max-width: 960px; margin: 0 auto; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: #003c6b; background: var(--pink-bg); border: 1px solid var(--pink-border); border-radius: 20px; padding: 4px 12px; margin-bottom: 24px; letter-spacing: .04em; }
+  .hero h1 { font-size: clamp(28px,5vw,48px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; color: #003c6b; margin-bottom: 16px; }
+  .hero h1 span { color: var(--pink-light); }
+  .hero p { font-size: 16px; color: var(--text-muted); max-width: 620px; line-height: 1.7; margin-bottom: 32px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-size: 12px; font-family: var(--mono); padding: 4px 10px; border-radius: 4px; border: 1px solid var(--border-strong); color: var(--text-muted); background: var(--surface); }
+
+  /* ── About (above demo) ── */
+  .about { max-width: 960px; margin: 0 auto; padding: 0 24px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .about-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 24px; }
+  .about-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 12px; color: #003c6b; }
+  .about-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .about-card li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .about-card li i { color: var(--pink-light); font-size: 14px; margin-top: 1px; flex-shrink: 0; }
+  .stack-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-family: var(--mono); padding: 4px 10px; border-radius: var(--radius); border: 1px solid var(--border-strong); color: var(--text-muted); background: var(--surface2); margin: 3px; }
+  .stack-pill i { font-size: 12px; color: var(--pink-light); }
+
+  /* ── Demo ── */
+  .demo-section { max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; }
+  .section-label { font-family: var(--mono); font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 16px; }
+
+  .window { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
+  .window-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface2); }
+  .win-dots { display: flex; gap: 5px; }
+  .win-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: #ffb3b3; } .dot-amber { background: #ffdda0; } .dot-green { background: #b3e8c8; }
+  .win-title { font-family: var(--mono); font-size: 11px; color: var(--text-muted); margin-left: 4px; }
+  .win-badge { margin-left: auto; font-size: 10px; font-family: var(--mono); padding: 2px 8px; border-radius: 20px; background: var(--pink-bg); color: #003c6b; border: 1px solid var(--pink-border); }
+
+  /* ── Three-column layout: activity | spreadsheet | report ── */
+  .panels { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--border); }
+  .panel { background: var(--surface); display: flex; flex-direction: column; }
+  .panel-head { padding: 8px 14px; border-bottom: 1px solid var(--border); font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; font-family: var(--mono); background: var(--surface2); }
+  .panel-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .panel-body { padding: 14px; flex: 1; min-height: 460px; display: flex; flex-direction: column; gap: 8px; }
+
+  /* ── Step controls ── */
+  .controls { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--border); background: var(--surface2); }
+  .step-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+  .pill { font-size: 10px; font-family: var(--mono); padding: 3px 10px; border-radius: 20px; border: 1px solid var(--border); color: var(--text-dim); background: transparent; transition: all .2s; }
+  .pill.active { background: var(--pink-bg); color: #003c6b; border-color: var(--pink-border); }
+  .pill.done { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+  .ctrl-desc { flex: 1; font-size: 11px; color: var(--text-dim); font-family: var(--mono); }
+
+  .btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--surface2); color: #003c6b; font-size: 12px; font-family: var(--sans); cursor: pointer; transition: background .15s; }
+  .btn:hover { background: var(--surface3); }
+  .btn:active { transform: scale(.98); }
+  .btn:disabled { opacity: .35; cursor: default; pointer-events: none; }
+  .btn-primary { background: var(--pink-bg); border-color: var(--pink-border); color: #003c6b; }
+  .btn-primary:hover { background: #f0b0c8; }
+
+  /* ── Activity log ── */
+  .activity-log { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .act-item { opacity: 0; transform: translateY(4px); transition: opacity .3s ease, transform .3s ease; }
+  .act-item.visible { opacity: 1; transform: none; }
+
+  .act-row { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.5; }
+  .act-icon { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+  .act-icon.manual { background: var(--pink-bg); color: #003c6b; border: 1px solid var(--pink-border); }
+  .act-icon.api { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .act-icon.vba { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+  .act-icon.aha { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+  .act-icon.done { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+
+  .act-body { flex: 1; }
+  .act-title { font-weight: 500; color: #003c6b; font-size: 11px; }
+  .act-sub { font-size: 10px; color: var(--text-dim); font-family: var(--mono); }
+
+  .act-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 9px; padding: 1px 6px; border-radius: 20px; font-family: var(--mono); margin-top: 3px; }
+  .ab-manual { background: var(--pink-bg); color: #003c6b; border: 1px solid var(--pink-border); }
+  .ab-jira { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .ab-vba { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+  .ab-aha { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+
+  .act-connector { width: 1px; height: 10px; background: var(--border-strong); margin: 2px 0 2px 11px; }
+
+  /* ── Spreadsheet ── */
+  .spreadsheet { flex: 1; display: flex; flex-direction: column; gap: 0; }
+  .ss-topbar { display: flex; align-items: center; gap: 6px; background: var(--surface3); border-radius: var(--radius) var(--radius) 0 0; padding: 5px 8px; border: 1px solid var(--border); border-bottom: none; }
+  .ss-tab { font-size: 10px; font-family: var(--mono); color: var(--text-dim); background: var(--surface2); border: 1px solid var(--border); border-radius: 4px 4px 0 0; padding: 2px 10px; }
+  .ss-tab.active { background: var(--surface); color: #003c6b; font-weight: 500; }
+  .ss-toolbar { display: flex; gap: 4px; margin-left: auto; }
+  .ss-btn { font-size: 9px; font-family: var(--mono); color: var(--text-dim); background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 1px 6px; }
+
+  .ss-grid { border: 1px solid var(--border); border-radius: 0 0 var(--radius) var(--radius); overflow: hidden; flex: 1; }
+
+  .ss-header-row { display: grid; grid-template-columns: 28px 110px 90px 70px 70px 70px; background: var(--surface2); border-bottom: 1px solid var(--border); }
+  .ss-cell { font-size: 9px; font-family: var(--mono); padding: 4px 6px; border-right: 1px solid var(--border); color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ss-cell.hdr { font-weight: 500; color: #003c6b; background: var(--surface2); }
+  .ss-cell.row-num { color: var(--text-dim); text-align: center; background: var(--surface2); }
+  .ss-cell.highlight { color: var(--green); font-weight: 500; }
+  .ss-cell.writing { background: var(--amber-bg); }
+  .ss-cell.done-cell { background: var(--green-bg); color: var(--green); font-weight: 500; transition: background .4s ease, color .4s ease; }
+
+  .ss-data-row { display: grid; grid-template-columns: 28px 110px 90px 70px 70px 70px; border-bottom: 1px solid var(--border); transition: background .3s ease; }
+  .ss-data-row:last-child { border-bottom: none; }
+  .ss-data-row.active-row { background: rgba(255,255,255,0.2); }
+
+  /* ── Report / OKR rollup ── */
+  .report-placeholder { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--text-dim); font-size: 12px; font-family: var(--mono); }
+  .report-placeholder i { font-size: 28px; }
+
+  .report-content { display: none; flex-direction: column; opacity: 0; transition: opacity .4s ease; }
+  .report-content.visible { display: flex; opacity: 1; }
+
+  .r-header { padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+  .r-title { font-size: 12px; font-weight: 600; color: #003c6b; margin-bottom: 3px; }
+  .r-sub { font-size: 10px; color: var(--text-dim); font-family: var(--mono); margin-bottom: 6px; }
+  .r-badges { display: flex; gap: 5px; flex-wrap: wrap; }
+  .r-badge { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-family: var(--mono); }
+  .rb-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+  .rb-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+  .rb-pink { background: var(--pink-bg); color: #003c6b; border: 1px solid var(--pink-border); }
+
+  /* OKR cascade levels */
+  .okr-cascade { display: flex; flex-direction: column; gap: 8px; }
+
+  .okr-level {
+    opacity: 0; transform: translateY(6px);
+    transition: opacity .4s ease, transform .4s ease;
+  }
+  .okr-level.visible { opacity: 1; transform: none; }
+
+  .okr-level-header { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .level-pip { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .level-name { font-size: 10px; font-weight: 500; font-family: var(--mono); color: #003c6b; }
+  .level-pct { font-size: 12px; font-weight: 600; font-family: var(--mono); color: #003c6b; margin-left: auto; }
+  .level-sub { font-size: 9px; color: var(--text-dim); margin-left: auto; font-family: var(--mono); }
+
+  .okr-bar-track { height: 8px; background: var(--surface3); border-radius: 4px; overflow: hidden; margin-bottom: 4px; }
+  .okr-bar-fill { height: 100%; border-radius: 4px; width: 0%; transition: width .9s cubic-bezier(.4,0,.2,1); }
+
+  .okr-children { padding-left: 14px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px; border-left: 2px solid var(--border); }
+  .okr-child { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--text-muted); font-family: var(--mono); opacity: 0; transition: opacity .3s ease; }
+  .okr-child.visible { opacity: 1; }
+  .okr-child-bar { flex: 1; height: 4px; background: var(--surface3); border-radius: 2px; overflow: hidden; }
+  .okr-child-fill { height: 100%; border-radius: 2px; width: 0%; transition: width .7s cubic-bezier(.4,0,.2,1); }
+  .okr-child-pct { font-size: 9px; color: var(--text-dim); min-width: 28px; text-align: right; }
+
+  .cascade-arrow { text-align: center; font-size: 12px; color: var(--text-dim); margin: 2px 0; opacity: 0; transition: opacity .3s ease; }
+  .cascade-arrow.visible { opacity: 1; }
+
+  @media (max-width: 800px) {
+    .panels { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; }
+    .ss-header-row, .ss-data-row { grid-template-columns: 28px 80px 70px 55px 55px 55px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .act-item, .okr-level, .okr-child, .cascade-arrow { transition: none; animation: none; }
+    .okr-bar-fill, .okr-child-fill { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="eyebrow"><i class="ti ti-refresh"></i> Portfolio project</div>
+  <h1>Aha! / Jira<br><span>progress sync</span></h1>
+  <p>A cross-system integration that bridges the gap between where work happens (Jira stories) and where strategy lives (Aha! OKRs) — automatically propagating epic % complete from Jira up through Key Results, Objectives, Solutions, and Portfolio level in Aha!.</p>
+  <div class="hero-tags">
+    <span class="tag"><i class="ti ti-bulb"></i> Aha! API</span>
+    <span class="tag">Jira REST API</span>
+    <span class="tag">VBA / Excel</span>
+    <span class="tag">Landing Workbook</span>
+    <span class="tag">OKR rollup</span>
+    <span class="tag">Story point %</span>
+  </div>
+</section>
+
+<!-- ── About (above demo) ── -->
+<section class="about">
+  <div class="about-card">
+    <h3>How it works</h3>
+    <ul>
+      <li><i class="ti ti-arrow-right"></i> User exports an Aha! epic list (with Ref IDs) into the Landing Workbook — a purpose-built Excel file set up to receive it</li>
+      <li><i class="ti ti-arrow-right"></i> VBA sends the Ref IDs to the Jira REST API, which returns story point % complete per epic</li>
+      <li><i class="ti ti-arrow-right"></i> VBA writes the returned values into the Landing Workbook, then calls the Aha! API to push % complete onto each Epic</li>
+      <li><i class="ti ti-arrow-right"></i> Aha!'s native aggregation automatically rolls the values upward — Epic → Key Result → Objective → Solution → Portfolio</li>
+      <li><i class="ti ti-arrow-right"></i> The result: real-time OKR progress without manual updates, driven entirely by story point acceptance in Jira</li>
+    </ul>
+  </div>
+  <div class="about-card">
+    <h3>Why this was needed</h3>
+    <ul>
+      <li><i class="ti ti-arrow-right"></i> Jira held the stories (units of completion) but had no OKRs</li>
+      <li><i class="ti ti-arrow-right"></i> Aha! held the OKRs and Epics but had no visibility into story-level progress</li>
+      <li><i class="ti ti-arrow-right"></i> The two tools had no native integration — this workbook became the bridge</li>
+      <li><i class="ti ti-arrow-right"></i> Once Epics were updated, Aha!'s own calculation engine handled the full hierarchy rollup automatically</li>
+    </ul>
+    <div style="margin-top:16px">
+      <span class="stack-pill"><i class="ti ti-table"></i>Excel VBA</span>
+      <span class="stack-pill"><i class="ti ti-api"></i>Jira REST API</span>
+      <span class="stack-pill"><i class="ti ti-bulb"></i>Aha! API</span>
+      <span class="stack-pill"><i class="ti ti-chart-pie"></i>OKR hierarchy</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Demo ── -->
+<section class="demo-section">
+  <div class="section-label">// interactive demo — step 1 is manual, scripts handle the rest automatically</div>
+
+  <div style="background:var(--surface2);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <div class="step-pills" id="pills">
+      <div class="pill active" id="p0">1. export</div>
+      <div class="pill" id="p1">2. jira API</div>
+      <div class="pill" id="p2">3. VBA writes</div>
+      <div class="pill" id="p3">4. aha API</div>
+      <div class="pill" id="p4">5. rollup</div>
+    </div>
+    <span class="ctrl-desc" id="stepDesc">step 1 is manual — scripts auto-run steps 2–5</span>
+    <button class="btn" id="resetBtn" onclick="resetDemo()"><i class="ti ti-refresh" style="font-size:13px"></i> Restart</button>
+    <button class="btn btn-primary" id="nextBtn" onclick="nextStep()"><i class="ti ti-download" style="font-size:13px"></i> Step 1 — Export from Aha!</button>
+  </div>
+
+  <div class="window">
+    <div class="window-bar">
+      <div class="win-dots">
+        <div class="win-dot dot-red"></div>
+        <div class="win-dot dot-amber"></div>
+        <div class="win-dot dot-green"></div>
+      </div>
+      <span class="win-title">landing workbook for progress sync — aha-jira bridge</span>
+      <span class="win-badge">live simulation</span>
+    </div>
+
+    <div class="panels">
+
+      <!-- Panel 1: Activity log -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-dot" style="background:var(--pink-light)"></div>
+          Sync activity log
+        </div>
+        <div class="panel-body">
+          <div class="activity-log" id="activity-log"></div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Spreadsheet -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-dot" style="background:var(--amber)"></div>
+          Landing workbook (Excel / VBA)
+        </div>
+        <div class="panel-body" style="padding:10px">
+          <div class="spreadsheet">
+            <div class="ss-topbar">
+              <div class="ss-tab active">Progress Sync</div>
+              <div class="ss-tab">Config</div>
+              <div class="ss-toolbar">
+                <div class="ss-btn">▶ Run Sync</div>
+              </div>
+            </div>
+            <div class="ss-grid">
+              <div class="ss-header-row">
+                <div class="ss-cell hdr"></div>
+                <div class="ss-cell hdr">A — Aha Ref ID</div>
+                <div class="ss-cell hdr">B — Epic Name</div>
+                <div class="ss-cell hdr">C — Pts Done</div>
+                <div class="ss-cell hdr">D — Pts Total</div>
+                <div class="ss-cell hdr">E — % Complete</div>
+              </div>
+              <!-- Row 1 -->
+              <div class="ss-data-row" id="row1">
+                <div class="ss-cell row-num">1</div>
+                <div class="ss-cell" id="r1a">EPX-1042</div>
+                <div class="ss-cell" id="r1b">Auth Platform</div>
+                <div class="ss-cell" id="r1c">—</div>
+                <div class="ss-cell" id="r1d">—</div>
+                <div class="ss-cell" id="r1e">—</div>
+              </div>
+              <!-- Row 2 -->
+              <div class="ss-data-row" id="row2">
+                <div class="ss-cell row-num">2</div>
+                <div class="ss-cell" id="r2a">EPX-1058</div>
+                <div class="ss-cell" id="r2b">Data Pipeline</div>
+                <div class="ss-cell" id="r2c">—</div>
+                <div class="ss-cell" id="r2d">—</div>
+                <div class="ss-cell" id="r2e">—</div>
+              </div>
+              <!-- Row 3 -->
+              <div class="ss-data-row" id="row3">
+                <div class="ss-cell row-num">3</div>
+                <div class="ss-cell" id="r3a">EPX-1071</div>
+                <div class="ss-cell" id="r3b">API Gateway</div>
+                <div class="ss-cell" id="r3c">—</div>
+                <div class="ss-cell" id="r3d">—</div>
+                <div class="ss-cell" id="r3e">—</div>
+              </div>
+              <!-- Row 4 -->
+              <div class="ss-data-row" id="row4">
+                <div class="ss-cell row-num">4</div>
+                <div class="ss-cell" id="r4a">EPX-1089</div>
+                <div class="ss-cell" id="r4b">Mobile Shell</div>
+                <div class="ss-cell" id="r4c">—</div>
+                <div class="ss-cell" id="r4d">—</div>
+                <div class="ss-cell" id="r4e">—</div>
+              </div>
+              <!-- Row 5 -->
+              <div class="ss-data-row" id="row5">
+                <div class="ss-cell row-num">5</div>
+                <div class="ss-cell" id="r5a">EPX-1103</div>
+                <div class="ss-cell" id="r5b">Reporting Eng</div>
+                <div class="ss-cell" id="r5c">—</div>
+                <div class="ss-cell" id="r5d">—</div>
+                <div class="ss-cell" id="r5e">—</div>
+              </div>
+              <!-- Row 6 -->
+              <div class="ss-data-row" id="row6">
+                <div class="ss-cell row-num">6</div>
+                <div class="ss-cell" id="r6a">EPX-1117</div>
+                <div class="ss-cell" id="r6b">Notifications</div>
+                <div class="ss-cell" id="r6c">—</div>
+                <div class="ss-cell" id="r6d">—</div>
+                <div class="ss-cell" id="r6e">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: OKR rollup report -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-dot" style="background:var(--purple)"></div>
+          Aha! OKR hierarchy rollup
+        </div>
+        <div class="panel-body">
+          <div class="report-placeholder" id="report-placeholder">
+            <i class="ti ti-hierarchy-2"></i>
+            <span>OKR rollup appears here</span>
+          </div>
+
+          <div class="report-content" id="report-content">
+            <div class="r-header">
+              <div class="r-title">OKR progress — PI 2025.3 · post-sync</div>
+              <div class="r-sub">Aha! auto-aggregated from Epic % complete values</div>
+              <div class="r-badges">
+                <span class="r-badge rb-green">6 epics synced</span>
+                <span class="r-badge rb-purple">3 levels updated</span>
+                <span class="r-badge rb-pink">Portfolio live</span>
+              </div>
+            </div>
+
+            <div class="okr-cascade">
+
+              <!-- Portfolio -->
+              <div class="okr-level" id="lvl-portfolio">
+                <div class="okr-level-header">
+                  <div class="level-pip" style="background:var(--purple)"></div>
+                  <span class="level-name">Portfolio</span>
+                  <span class="level-pct" id="pct-portfolio">0%</span>
+                </div>
+                <div class="okr-bar-track"><div class="okr-bar-fill" id="bar-portfolio" style="background:var(--purple)"></div></div>
+              </div>
+
+              <div class="cascade-arrow" id="arr1">↑ aggregated from Solutions</div>
+
+              <!-- Solution -->
+              <div class="okr-level" id="lvl-solution">
+                <div class="okr-level-header">
+                  <div class="level-pip" style="background:var(--blue, #7AAEE0)"></div>
+                  <span class="level-name">Solution</span>
+                  <span class="level-pct" id="pct-solution">0%</span>
+                </div>
+                <div class="okr-bar-track"><div class="okr-bar-fill" id="bar-solution" style="background:#7AAEE0"></div></div>
+              </div>
+
+              <div class="cascade-arrow" id="arr2">↑ aggregated from Objectives</div>
+
+              <!-- Objectives -->
+              <div class="okr-level" id="lvl-obj">
+                <div class="okr-level-header">
+                  <div class="level-pip" style="background:var(--green)"></div>
+                  <span class="level-name">Objectives</span>
+                </div>
+                <div class="okr-children">
+                  <div class="okr-child" id="obj1">
+                    <span style="min-width:110px">Accelerate delivery</span>
+                    <div class="okr-child-bar"><div class="okr-child-fill" id="obj1-fill" style="background:var(--green)"></div></div>
+                    <span class="okr-child-pct">83%</span>
+                  </div>
+                  <div class="okr-child" id="obj2">
+                    <span style="min-width:110px">Platform stability</span>
+                    <div class="okr-child-bar"><div class="okr-child-fill" id="obj2-fill" style="background:var(--amber)"></div></div>
+                    <span class="okr-child-pct">61%</span>
+                  </div>
+                  <div class="okr-child" id="obj3">
+                    <span style="min-width:110px">Data & insights</span>
+                    <div class="okr-child-bar"><div class="okr-child-fill" id="obj3-fill" style="background:var(--green)"></div></div>
+                    <span class="okr-child-pct">74%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cascade-arrow" id="arr3">↑ aggregated from Key Results → Epics</div>
+
+              <!-- Key Results / Epics -->
+              <div class="okr-level" id="lvl-kr">
+                <div class="okr-level-header">
+                  <div class="level-pip" style="background:var(--amber)"></div>
+                  <span class="level-name">Key Results (via Epics)</span>
+                </div>
+                <div class="okr-children">
+                  <div class="okr-child" id="kr1"><span style="min-width:110px">Auth Platform</span><div class="okr-child-bar"><div class="okr-child-fill" id="kr1-fill" style="background:var(--green)"></div></div><span class="okr-child-pct">91%</span></div>
+                  <div class="okr-child" id="kr2"><span style="min-width:110px">Data Pipeline</span><div class="okr-child-bar"><div class="okr-child-fill" id="kr2-fill" style="background:var(--green)"></div></div><span class="okr-child-pct">74%</span></div>
+                  <div class="okr-child" id="kr3"><span style="min-width:110px">API Gateway</span><div class="okr-child-bar"><div class="okr-child-fill" id="kr3-fill" style="background:var(--amber)"></div></div><span class="okr-child-pct">58%</span></div>
+                  <div class="okr-child" id="kr4"><span style="min-width:110px">Mobile Shell</span><div class="okr-child-bar"><div class="okr-child-fill" id="kr4-fill" style="background:var(--green)"></div></div><span class="okr-child-pct">83%</span></div>
+                  <div class="okr-child" id="kr5"><span style="min-width:110px">Reporting Eng</span><div class="okr-child-bar"><div class="okr-child-fill" id="kr5-fill" style="background:var(--amber)"></div></div><span class="okr-child-pct">63%</span></div>
+                  <div class="okr-child" id="kr6"><span style="min-width:110px">Notifications</span><div class="okr-child-bar"><div class="okr-child-fill" id="kr6-fill" style="background:var(--green)"></div></div><span class="okr-child-pct">88%</span></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer style="max-width:1080px;margin:0 auto">built with Excel VBA · Jira REST API · Aha! API · portfolio demo</footer>
+
+<script>
+// ── Spreadsheet data ──
+const rows = [
+  { id: 'row1', ptsD: 73, ptsT: 80, pct: '91%' },
+  { id: 'row2', ptsD: 59, ptsT: 80, pct: '74%' },
+  { id: 'row3', ptsD: 46, ptsT: 80, pct: '58%' },
+  { id: 'row4', ptsD: 66, ptsT: 80, pct: '83%' },
+  { id: 'row5', ptsD: 50, ptsT: 80, pct: '63%' },
+  { id: 'row6', ptsD: 70, ptsT: 80, pct: '88%' },
+];
+
+const stepNums = 5;
+let step = -1;
+
+function setPills(active) {
+  for (let i = 0; i < stepNums; i++) {
+    const p = document.getElementById('p' + i);
+    p.classList.remove('active', 'done');
+    if (i < active) p.classList.add('done');
+    else if (i === active) p.classList.add('active');
+  }
+}
+
+function addActivity(cfg) {
+  const log = document.getElementById('activity-log');
+  const wrap = document.createElement('div');
+  wrap.className = 'act-item';
+
+  const row = document.createElement('div');
+  row.className = 'act-row';
+
+  const icon = document.createElement('div');
+  icon.className = `act-icon ${cfg.iconClass}`;
+  icon.innerHTML = `<i class="ti ${cfg.icon}" style="font-size:11px"></i>`;
+
+  const body = document.createElement('div');
+  body.className = 'act-body';
+  body.innerHTML = `<div class="act-title">${cfg.title}</div><div class="act-sub">${cfg.sub}</div>${cfg.badge ? `<div><span class="act-badge ${cfg.badge[0]}">${cfg.badge[1]}</span></div>` : ''}`;
+
+  row.appendChild(icon);
+  row.appendChild(body);
+  wrap.appendChild(row);
+
+  if (cfg.connector) {
+    const c = document.createElement('div');
+    c.className = 'act-connector';
+    log.appendChild(c);
+  }
+
+  log.appendChild(wrap);
+  requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('visible')));
+  return new Promise(r => setTimeout(r, 250));
+}
+
+// Step 0: Manual export
+async function step0() {
+  document.getElementById('stepDesc').textContent = 'user exports Aha! epic list into Landing Workbook';
+  await addActivity({ iconClass: 'manual', icon: 'ti-download', title: 'Manual export from Aha!', sub: 'Epic list with Ref IDs → Landing Workbook', badge: ['ab-manual', '⬇ manual step'] });
+  await addActivity({ iconClass: 'manual', icon: 'ti-table', title: 'Landing Workbook receives export', sub: '6 epics loaded · Ref IDs in column A', connector: true });
+  // Light up ref ID column
+  ['r1a','r2a','r3a','r4a','r5a','r6a'].forEach((id, i) => {
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      el.classList.add('highlight');
+    }, i * 80);
+  });
+}
+
+// Step 1: Jira API
+async function step1() {
+  document.getElementById('stepDesc').textContent = 'VBA sends Ref IDs to Jira REST API';
+  await addActivity({ iconClass: 'api', icon: 'ti-api', title: 'Jira REST API called', sub: 'GET /rest/api/2/search · filter by Ref ID', badge: ['ab-jira', '⚡ Jira API'], connector: true });
+  // Animate pts done + total populating row by row
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    await new Promise(res => setTimeout(res, 180));
+    const rowEl = document.getElementById(r.id);
+    rowEl.classList.add('active-row');
+    document.getElementById(r.id.replace('row', 'r') + 'c').textContent = r.ptsD;
+    document.getElementById(r.id.replace('row', 'r') + 'd').textContent = r.ptsT;
+    document.getElementById(r.id.replace('row', 'r') + 'c').classList.add('writing');
+    document.getElementById(r.id.replace('row', 'r') + 'd').classList.add('writing');
+  }
+  await addActivity({ iconClass: 'api', icon: 'ti-check', title: 'Jira returned story point data', sub: '6 epics · pts accepted / pts total', connector: true });
+}
+
+// Step 2: VBA writes % complete
+async function step2() {
+  document.getElementById('stepDesc').textContent = 'VBA calculates and writes % complete';
+  await addActivity({ iconClass: 'vba', icon: 'ti-brand-office', title: 'VBA calculates % complete', sub: 'pts done ÷ pts total per epic', badge: ['ab-vba', '⚙ VBA script'], connector: true });
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    await new Promise(res => setTimeout(res, 200));
+    const rowId = r.id.replace('row', 'r');
+    const eCell = document.getElementById(rowId + 'e');
+    const cCell = document.getElementById(rowId + 'c');
+    const dCell = document.getElementById(rowId + 'd');
+    cCell.classList.remove('writing');
+    dCell.classList.remove('writing');
+    cCell.classList.add('done-cell');
+    dCell.classList.add('done-cell');
+    eCell.textContent = r.pct;
+    eCell.classList.add('done-cell');
+  }
+}
+
+// Step 3: Aha! API
+async function step3() {
+  document.getElementById('stepDesc').textContent = 'VBA calls Aha! API to write % complete to Epics';
+  await addActivity({ iconClass: 'aha', icon: 'ti-bulb', title: 'Aha! API called per Epic', sub: 'PUT /api/v1/epics/{ref_id} · progress field', badge: ['ab-aha', '⬆ Aha! API'], connector: true });
+  await new Promise(r => setTimeout(r, 400));
+  await addActivity({ iconClass: 'aha', icon: 'ti-check', title: '6 Epics updated in Aha!', sub: '% complete written · Aha! aggregation triggered', connector: true });
+}
+
+// Step 4: OKR rollup — shows panel immediately, waits for scroll to animate
+async function step4() {
+  document.getElementById('stepDesc').textContent = 'Aha! auto-aggregates up the OKR hierarchy — scroll down to see it cascade';
+  await addActivity({ iconClass: 'done', icon: 'ti-chart-pie', title: 'Aha! aggregation cascades upward', sub: 'Epic → Key Result → Objective → Solution → Portfolio', connector: true });
+
+  // Reveal the report panel with structure visible but bars at 0%
+  document.getElementById('report-placeholder').style.display = 'none';
+  const rc = document.getElementById('report-content');
+  rc.classList.add('visible');
+
+  // Show all structural elements immediately (no bars yet)
+  ['arr3','lvl-kr','arr2','lvl-obj','arr1','lvl-solution','lvl-portfolio'].forEach(id => {
+    document.getElementById(id).classList.add('visible');
+  });
+  ['kr1','kr2','kr3','kr4','kr5','kr6','obj1','obj2','obj3'].forEach(id => {
+    document.getElementById(id).classList.add('visible');
+  });
+
+  // Use Intersection Observer to fire the cascade when the OKR panel scrolls into view
+  const target = document.getElementById('report-content');
+  let animated = false;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !animated) {
+        animated = true;
+        observer.disconnect();
+        runCascadeAnimation();
+      }
+    });
+  }, { threshold: 0.25 }); // fire when 25% of the panel is visible
+
+  observer.observe(target);
+
+  // If already in view (wide screen, panels side by side), fire immediately
+  await new Promise(r => setTimeout(r, 200));
+  const rect = target.getBoundingClientRect();
+  if (rect.top < window.innerHeight && rect.bottom > 0 && !animated) {
+    animated = true;
+    observer.disconnect();
+    runCascadeAnimation();
+  }
+}
+
+async function runCascadeAnimation() {
+  // Key results bars
+  const krIds = ['kr1','kr2','kr3','kr4','kr5','kr6'];
+  const krFills = [91,74,58,83,63,88];
+  krIds.forEach((id, i) => {
+    setTimeout(() => {
+      document.getElementById(id + '-fill').style.width = krFills[i] + '%';
+    }, i * 120);
+  });
+
+  await new Promise(r => setTimeout(r, 900));
+
+  // Objective bars
+  ['obj1','obj2','obj3'].forEach((id, i) => {
+    const fills = [83,61,74];
+    setTimeout(() => {
+      document.getElementById(id + '-fill').style.width = fills[i] + '%';
+    }, i * 150);
+  });
+
+  await new Promise(r => setTimeout(r, 700));
+
+  // Solution bar + count up
+  document.getElementById('bar-solution').style.width = '73%';
+  countUp('pct-solution', 0, 73, 600);
+
+  await new Promise(r => setTimeout(r, 700));
+
+  // Portfolio bar + count up
+  document.getElementById('bar-portfolio').style.width = '73%';
+  countUp('pct-portfolio', 0, 73, 700);
+}
+
+function countUp(elId, from, to, duration) {
+  const el = document.getElementById(elId);
+  const start = performance.now();
+  function tick(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    el.textContent = Math.round(from + (to - from) * progress) + '%';
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+const stepFns = [step0, step1, step2, step3, step4];
+
+async function nextStep() {
+  const btn = document.getElementById('nextBtn');
+  btn.disabled = true;
+
+  // Step 0 — manual export (user-triggered)
+  step = 0;
+  setPills(0);
+  document.getElementById('stepDesc').textContent = 'export received — scripts taking over...';
+  await stepFns[0]();
+
+  // Steps 1–4 auto-run in sequence (all handled by scripts)
+  const autoDelays = [600, 500, 600, 500];
+  for (let i = 1; i < stepFns.length; i++) {
+    await new Promise(r => setTimeout(r, autoDelays[i - 1]));
+    step = i;
+    setPills(i);
+    await stepFns[i]();
+  }
+
+  btn.innerHTML = '<i class="ti ti-check" style="font-size:13px"></i> Sync complete';
+  btn.disabled = true;
+  document.getElementById('stepDesc').textContent = 'full pipeline complete — OKR hierarchy live in Aha!';
+  setPills(stepNums);
+}
+
+function resetDemo() {
+  step = -1;
+  document.getElementById('activity-log').innerHTML = '';
+
+  // Reset spreadsheet
+  const rowData = [
+    ['r1c','r1d','r1e'],['r2c','r2d','r2e'],['r3c','r3d','r3e'],
+    ['r4c','r4d','r4e'],['r5c','r5d','r5e'],['r6c','r6d','r6e']
+  ];
+  rowData.forEach(cells => {
+    cells.forEach(id => {
+      const el = document.getElementById(id);
+      el.textContent = '—';
+      el.classList.remove('writing','done-cell','highlight');
+    });
+  });
+  ['r1a','r2a','r3a','r4a','r5a','r6a'].forEach(id => document.getElementById(id).classList.remove('highlight'));
+  ['row1','row2','row3','row4','row5','row6'].forEach(id => document.getElementById(id).classList.remove('active-row'));
+
+  // Reset report
+  document.getElementById('report-placeholder').style.display = 'flex';
+  const rc = document.getElementById('report-content');
+  rc.classList.remove('visible');
+
+  // Reset OKR levels
+  ['lvl-portfolio','lvl-solution','lvl-obj','lvl-kr','arr1','arr2','arr3'].forEach(id => {
+    document.getElementById(id).classList.remove('visible');
+  });
+  ['kr1','kr2','kr3','kr4','kr5','kr6','obj1','obj2','obj3'].forEach(id => {
+    document.getElementById(id).classList.remove('visible');
+  });
+  document.getElementById('pct-solution').textContent = '0%';
+  document.getElementById('pct-portfolio').textContent = '0%';
+  ['kr1-fill','kr2-fill','kr3-fill','kr4-fill','kr5-fill','kr6-fill',
+   'obj1-fill','obj2-fill','obj3-fill','bar-solution','bar-portfolio'].forEach(id => {
+    document.getElementById(id).style.width = '0%';
+  });
+  document.getElementById('pct-solution').textContent = '0%';
+  document.getElementById('pct-portfolio').textContent = '0%';
+
+  setPills(0);
+  const btn = document.getElementById('nextBtn');
+  btn.disabled = false;
+  btn.innerHTML = '<i class="ti ti-download" style="font-size:13px"></i> Step 1 &mdash; Export from Aha!';
+  document.getElementById('stepDesc').textContent = 'step 1 is manual 2014 scripts auto-run steps 220135';
+}
+</script>
+</body>
+</html>
