@@ -177,13 +177,13 @@
   .level-sub { font-size: 9px; color: var(--text-dim); margin-left: auto; font-family: var(--mono); }
 
   .okr-bar-track { height: 8px; background: var(--surface3); border-radius: 4px; overflow: hidden; margin-bottom: 4px; }
-  .okr-bar-fill { height: 100%; border-radius: 4px; width: 0%; transition: width .9s cubic-bezier(.4,0,.2,1); }
+  .okr-bar-fill { height: 100%; border-radius: 4px; width: 0%; transition: width 1.8s cubic-bezier(.4,0,.2,1); }
 
   .okr-children { padding-left: 14px; display: flex; flex-direction: column; gap: 4px; margin-top: 4px; border-left: 2px solid var(--border); }
   .okr-child { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--text-muted); font-family: var(--mono); opacity: 0; transition: opacity .3s ease; }
   .okr-child.visible { opacity: 1; }
   .okr-child-bar { flex: 1; height: 4px; background: var(--surface3); border-radius: 2px; overflow: hidden; }
-  .okr-child-fill { height: 100%; border-radius: 2px; width: 0%; transition: width .7s cubic-bezier(.4,0,.2,1); }
+  .okr-child-fill { height: 100%; border-radius: 2px; width: 0%; transition: width 1.4s cubic-bezier(.4,0,.2,1); }
   .okr-child-pct { font-size: 9px; color: var(--text-dim); min-width: 28px; text-align: right; }
 
   .cascade-arrow { text-align: center; font-size: 12px; color: var(--text-dim); margin: 2px 0; opacity: 0; transition: opacity .3s ease; }
@@ -526,7 +526,7 @@ function addActivity(cfg) {
 
   log.appendChild(wrap);
   requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('visible')));
-  return new Promise(r => setTimeout(r, 250));
+  return new Promise(r => setTimeout(r, 1400));
 }
 
 // Step 0: Manual export
@@ -539,7 +539,7 @@ async function step0() {
     setTimeout(() => {
       const el = document.getElementById(id);
       el.classList.add('highlight');
-    }, i * 80);
+    }, i * 300);
   });
 }
 
@@ -550,7 +550,7 @@ async function step1() {
   // Animate pts done + total populating row by row
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
-    await new Promise(res => setTimeout(res, 180));
+    await new Promise(res => setTimeout(res, 400));
     const rowEl = document.getElementById(r.id);
     rowEl.classList.add('active-row');
     document.getElementById(r.id.replace('row', 'r') + 'c').textContent = r.ptsD;
@@ -567,7 +567,7 @@ async function step2() {
   await addActivity({ iconClass: 'vba', icon: 'ti-brand-office', title: 'VBA calculates % complete', sub: 'pts done ÷ pts total per epic', badge: ['ab-vba', '⚙ VBA script'], connector: true });
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
-    await new Promise(res => setTimeout(res, 200));
+    await new Promise(res => setTimeout(res, 400));
     const rowId = r.id.replace('row', 'r');
     const eCell = document.getElementById(rowId + 'e');
     const cCell = document.getElementById(rowId + 'c');
@@ -585,7 +585,7 @@ async function step2() {
 async function step3() {
   document.getElementById('stepDesc').textContent = 'VBA calls Aha! API to write % complete to Epics';
   await addActivity({ iconClass: 'aha', icon: 'ti-bulb', title: 'Aha! API called per Epic', sub: 'PUT /api/v1/epics/{ref_id} · progress field', badge: ['ab-aha', '⬆ Aha! API'], connector: true });
-  await new Promise(r => setTimeout(r, 400));
+  await new Promise(r => setTimeout(r, 1200));
   await addActivity({ iconClass: 'aha', icon: 'ti-check', title: '6 Epics updated in Aha!', sub: '% complete written · Aha! aggregation triggered', connector: true });
 }
 
@@ -640,30 +640,30 @@ async function runCascadeAnimation() {
   krIds.forEach((id, i) => {
     setTimeout(() => {
       document.getElementById(id + '-fill').style.width = krFills[i] + '%';
-    }, i * 120);
+    }, i * 250);
   });
 
-  await new Promise(r => setTimeout(r, 900));
+  await new Promise(r => setTimeout(r, 1800));
 
   // Objective bars
   ['obj1','obj2','obj3'].forEach((id, i) => {
     const fills = [83,61,74];
     setTimeout(() => {
       document.getElementById(id + '-fill').style.width = fills[i] + '%';
-    }, i * 150);
+    }, i * 300);
   });
 
-  await new Promise(r => setTimeout(r, 700));
+  await new Promise(r => setTimeout(r, 1400));
 
   // Solution bar + count up
   document.getElementById('bar-solution').style.width = '73%';
-  countUp('pct-solution', 0, 73, 600);
+  countUp('pct-solution', 0, 73, 1200);
 
-  await new Promise(r => setTimeout(r, 700));
+  await new Promise(r => setTimeout(r, 1400));
 
   // Portfolio bar + count up
   document.getElementById('bar-portfolio').style.width = '73%';
-  countUp('pct-portfolio', 0, 73, 700);
+  countUp('pct-portfolio', 0, 73, 1400);
 }
 
 function countUp(elId, from, to, duration) {
@@ -690,7 +690,7 @@ async function nextStep() {
   await stepFns[0]();
 
   // Steps 1–4 auto-run in sequence (all handled by scripts)
-  const autoDelays = [600, 500, 600, 500];
+  const autoDelays = [2000, 1800, 2000, 1800];
   for (let i = 1; i < stepFns.length; i++) {
     await new Promise(r => setTimeout(r, autoDelays[i - 1]));
     step = i;
