@@ -10,31 +10,46 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <style>
   :root {
-    --bg: #68c7ff;
-    --surface: #7dcfff;
-    --surface2: #92d8ff;
-    --surface3: #a7e0ff;
-    --border: #4db8f5;
-    --border-strong: #35a8ee;
-    --text: #003c6b;
-    --text-muted: #1a5a8a;
-    --text-dim: #2e6e9e;
-    --pink: #F0B8CC;
-    --pink-light: #F8D0DF;
-    --pink-bg: #f5c8d8;
-    --pink-border: #ECA8C0;
-    --green: #3a9e6e;
-    --green-bg: #a8ddc0;
-    --green-border: #68c098;
-    --amber: #b07010;
-    --amber-bg: #f0d888;
-    --amber-border: #c89830;
-    --red: #c04040;
-    --red-bg: #f0a8a8;
-    --red-border: #c85858;
-    --purple: #7c5cbf;
-    --purple-bg: #d8ccf0;
-    --purple-border: #a890d8;
+    /* ---- Core surfaces: dark forest green (same palette as the other portfolio projects) ---- */
+    --bg: #131f19;
+    --surface: #1b2b23;
+    --surface2: #22362c;
+    --surface3: #2b4436;
+    --border: #33503f;
+    --border-strong: #4d7a61;
+
+    /* ---- Text ---- */
+    --text: #f2ede1;
+    --text-muted: #c3d0c7;
+    --text-dim: #86998d;
+    --ink: #16231c; /* dark text used ON TOP of solid orange chips/buttons */
+
+    /* ---- "pink" role repurposed as the orange interactive accent ---- */
+    --pink: #e08a34;
+    --pink-light: #f2ab68;
+    --pink-bg: #e08a34;
+    --pink-border: #c9762f;
+
+    /* ---- Status colors: tinted backgrounds that read on dark surfaces ---- */
+    --green: #7cc99a;
+    --green-bg: rgba(124, 201, 154, 0.14);
+    --green-border: rgba(124, 201, 154, 0.4);
+    --amber: #e8b84f;
+    --amber-bg: rgba(232, 184, 79, 0.14);
+    --amber-border: rgba(232, 184, 79, 0.4);
+    --red: #e2776b;
+    --red-bg: rgba(226, 119, 107, 0.14);
+    --red-border: rgba(226, 119, 107, 0.4);
+
+    /* ---- purple: used for the Aha! / Portfolio-level badges & icons ---- */
+    --purple: #b19ae0;
+    --purple-bg: rgba(177, 154, 224, 0.14);
+    --purple-border: rgba(177, 154, 224, 0.4);
+
+    /* ---- blue: used for the OKR "Solution" level pip/bar (this file had no
+       page-theme use of blue, only this one cascade level) ---- */
+    --blue: #5fa9a0;
+
     --mono: 'JetBrains Mono', monospace;
     --sans: 'Poppins', sans-serif;
     --radius: 8px;
@@ -47,8 +62,8 @@
 
   /* ── Hero ── */
   .hero { padding: 72px 24px 56px; max-width: 960px; margin: 0 auto; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: #003c6b; background: var(--pink-bg); border: 1px solid var(--pink-border); border-radius: 20px; padding: 4px 12px; margin-bottom: 24px; letter-spacing: .04em; }
-  .hero h1 { font-size: clamp(28px,5vw,48px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; color: #003c6b; margin-bottom: 16px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--ink); background: var(--pink-bg); border: 1px solid var(--pink-border); border-radius: 20px; padding: 4px 12px; margin-bottom: 24px; letter-spacing: .04em; }
+  .hero h1 { font-size: clamp(28px,5vw,48px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; color: var(--text); margin-bottom: 16px; }
   .hero h1 span { color: var(--pink-light); }
   .hero p { font-size: 16px; color: var(--text-muted); max-width: 620px; line-height: 1.7; margin-bottom: 32px; }
   .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -57,7 +72,7 @@
   /* ── About (above demo) ── */
   .about { max-width: 960px; margin: 0 auto; padding: 0 24px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .about-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 24px; }
-  .about-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 12px; color: #003c6b; }
+  .about-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 12px; color: var(--text); }
   .about-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .about-card li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
   .about-card li i { color: var(--pink-light); font-size: 14px; margin-top: 1px; flex-shrink: 0; }
@@ -72,9 +87,9 @@
   .window-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface2); }
   .win-dots { display: flex; gap: 5px; }
   .win-dot { width: 10px; height: 10px; border-radius: 50%; }
-  .dot-red { background: #ffb3b3; } .dot-amber { background: #ffdda0; } .dot-green { background: #b3e8c8; }
+  .dot-red { background: #e2938c; } .dot-amber { background: #eec87c; } .dot-green { background: #9ad4b0; }
   .win-title { font-family: var(--mono); font-size: 11px; color: var(--text-muted); margin-left: 4px; }
-  .win-badge { margin-left: auto; font-size: 10px; font-family: var(--mono); padding: 2px 8px; border-radius: 20px; background: var(--pink-bg); color: #003c6b; border: 1px solid var(--pink-border); }
+  .win-badge { margin-left: auto; font-size: 10px; font-family: var(--mono); padding: 2px 8px; border-radius: 20px; background: var(--pink-bg); color: var(--ink); border: 1px solid var(--pink-border); }
 
   /* ── Three-column layout: activity | spreadsheet | report ── */
   .panels { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--border); }
@@ -87,16 +102,16 @@
   .controls { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--border); background: var(--surface2); }
   .step-pills { display: flex; gap: 5px; flex-wrap: wrap; }
   .pill { font-size: 10px; font-family: var(--mono); padding: 3px 10px; border-radius: 20px; border: 1px solid var(--border); color: var(--text-dim); background: transparent; transition: all .2s; }
-  .pill.active { background: var(--pink-bg); color: #003c6b; border-color: var(--pink-border); }
+  .pill.active { background: var(--pink-bg); color: var(--ink); border-color: var(--pink-border); }
   .pill.done { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
   .ctrl-desc { flex: 1; font-size: 11px; color: var(--text-dim); font-family: var(--mono); }
 
-  .btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--surface2); color: #003c6b; font-size: 12px; font-family: var(--sans); cursor: pointer; transition: background .15s; }
+  .btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--surface2); color: var(--text); font-size: 12px; font-family: var(--sans); cursor: pointer; transition: background .15s; }
   .btn:hover { background: var(--surface3); }
   .btn:active { transform: scale(.98); }
   .btn:disabled { opacity: .35; cursor: default; pointer-events: none; }
-  .btn-primary { background: var(--pink-bg); border-color: var(--pink-border); color: #003c6b; }
-  .btn-primary:hover { background: #f0b0c8; }
+  .btn-primary { background: var(--pink-bg); border-color: var(--pink-border); color: var(--ink); }
+  .btn-primary:hover { background: #ec9a4a; }
 
   /* ── Activity log ── */
   .activity-log { display: flex; flex-direction: column; gap: 8px; flex: 1; }
@@ -105,18 +120,18 @@
 
   .act-row { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.5; }
   .act-icon { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
-  .act-icon.manual { background: var(--pink-bg); color: #003c6b; border: 1px solid var(--pink-border); }
+  .act-icon.manual { background: var(--pink-bg); color: var(--ink); border: 1px solid var(--pink-border); }
   .act-icon.api { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
   .act-icon.vba { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
   .act-icon.aha { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
   .act-icon.done { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
 
   .act-body { flex: 1; }
-  .act-title { font-weight: 500; color: #003c6b; font-size: 11px; }
+  .act-title { font-weight: 500; color: var(--text); font-size: 11px; }
   .act-sub { font-size: 10px; color: var(--text-dim); font-family: var(--mono); }
 
   .act-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 9px; padding: 1px 6px; border-radius: 20px; font-family: var(--mono); margin-top: 3px; }
-  .ab-manual { background: var(--pink-bg); color: #003c6b; border: 1px solid var(--pink-border); }
+  .ab-manual { background: var(--pink-bg); color: var(--ink); border: 1px solid var(--pink-border); }
   .ab-jira { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
   .ab-vba { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
   .ab-aha { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
@@ -127,7 +142,7 @@
   .spreadsheet { flex: 1; display: flex; flex-direction: column; gap: 0; }
   .ss-topbar { display: flex; align-items: center; gap: 6px; background: var(--surface3); border-radius: var(--radius) var(--radius) 0 0; padding: 5px 8px; border: 1px solid var(--border); border-bottom: none; }
   .ss-tab { font-size: 10px; font-family: var(--mono); color: var(--text-dim); background: var(--surface2); border: 1px solid var(--border); border-radius: 4px 4px 0 0; padding: 2px 10px; }
-  .ss-tab.active { background: var(--surface); color: #003c6b; font-weight: 500; }
+  .ss-tab.active { background: var(--surface); color: var(--text); font-weight: 500; }
   .ss-toolbar { display: flex; gap: 4px; margin-left: auto; }
   .ss-btn { font-size: 9px; font-family: var(--mono); color: var(--text-dim); background: var(--surface); border: 1px solid var(--border); border-radius: 3px; padding: 1px 6px; }
 
@@ -135,7 +150,7 @@
 
   .ss-header-row { display: grid; grid-template-columns: 28px 110px 90px 70px 70px 70px; background: var(--surface2); border-bottom: 1px solid var(--border); }
   .ss-cell { font-size: 9px; font-family: var(--mono); padding: 4px 6px; border-right: 1px solid var(--border); color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ss-cell.hdr { font-weight: 500; color: #003c6b; background: var(--surface2); }
+  .ss-cell.hdr { font-weight: 500; color: var(--text); background: var(--surface2); }
   .ss-cell.row-num { color: var(--text-dim); text-align: center; background: var(--surface2); }
   .ss-cell.highlight { color: var(--green); font-weight: 500; }
   .ss-cell.writing { background: var(--amber-bg); }
@@ -143,7 +158,7 @@
 
   .ss-data-row { display: grid; grid-template-columns: 28px 110px 90px 70px 70px 70px; border-bottom: 1px solid var(--border); transition: background .3s ease; }
   .ss-data-row:last-child { border-bottom: none; }
-  .ss-data-row.active-row { background: rgba(255,255,255,0.2); }
+  .ss-data-row.active-row { background: rgba(224, 138, 52, 0.12); }
 
   /* ── Report / OKR rollup ── */
   .report-placeholder { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--text-dim); font-size: 12px; font-family: var(--mono); }
@@ -153,13 +168,13 @@
   .report-content.visible { display: flex; opacity: 1; }
 
   .r-header { padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
-  .r-title { font-size: 12px; font-weight: 600; color: #003c6b; margin-bottom: 3px; }
+  .r-title { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
   .r-sub { font-size: 10px; color: var(--text-dim); font-family: var(--mono); margin-bottom: 6px; }
   .r-badges { display: flex; gap: 5px; flex-wrap: wrap; }
   .r-badge { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-family: var(--mono); }
   .rb-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
   .rb-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
-  .rb-pink { background: var(--pink-bg); color: #003c6b; border: 1px solid var(--pink-border); }
+  .rb-pink { background: var(--pink-bg); color: var(--ink); border: 1px solid var(--pink-border); }
 
   /* OKR cascade levels */
   .okr-cascade { display: flex; flex-direction: column; gap: 8px; }
@@ -172,8 +187,8 @@
 
   .okr-level-header { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
   .level-pip { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .level-name { font-size: 10px; font-weight: 500; font-family: var(--mono); color: #003c6b; }
-  .level-pct { font-size: 12px; font-weight: 600; font-family: var(--mono); color: #003c6b; margin-left: auto; }
+  .level-name { font-size: 10px; font-weight: 500; font-family: var(--mono); color: var(--text); }
+  .level-pct { font-size: 12px; font-weight: 600; font-family: var(--mono); color: var(--text); margin-left: auto; }
   .level-sub { font-size: 9px; color: var(--text-dim); margin-left: auto; font-family: var(--mono); }
 
   .okr-bar-track { height: 8px; background: var(--surface3); border-radius: 4px; overflow: hidden; margin-bottom: 4px; }
@@ -215,35 +230,6 @@
     <span class="tag">Landing Workbook</span>
     <span class="tag">OKR rollup</span>
     <span class="tag">Story point %</span>
-  </div>
-</section>
-
-<!-- ── About (above demo) ── -->
-<section class="about">
-  <div class="about-card">
-    <h3>How it works</h3>
-    <ul>
-      <li><i class="ti ti-arrow-right"></i> User exports an Aha! epic list (with Ref IDs) into the Landing Workbook — a purpose-built Excel file set up to receive it</li>
-      <li><i class="ti ti-arrow-right"></i> VBA sends the Ref IDs to the Jira REST API, which returns story point % complete per epic</li>
-      <li><i class="ti ti-arrow-right"></i> VBA writes the returned values into the Landing Workbook, then calls the Aha! API to push % complete onto each Epic</li>
-      <li><i class="ti ti-arrow-right"></i> Aha!'s native aggregation automatically rolls the values upward — Epic → Key Result → Objective → Solution → Portfolio</li>
-      <li><i class="ti ti-arrow-right"></i> The result: real-time OKR progress without manual updates, driven entirely by story point acceptance in Jira</li>
-    </ul>
-  </div>
-  <div class="about-card">
-    <h3>Why this was needed</h3>
-    <ul>
-      <li><i class="ti ti-arrow-right"></i> Jira held the stories (units of completion) but had no OKRs</li>
-      <li><i class="ti ti-arrow-right"></i> Aha! held the OKRs and Epics but had no visibility into story-level progress</li>
-      <li><i class="ti ti-arrow-right"></i> The two tools had no native integration — this workbook became the bridge</li>
-      <li><i class="ti ti-arrow-right"></i> Once Epics were updated, Aha!'s own calculation engine handled the full hierarchy rollup automatically</li>
-    </ul>
-    <div style="margin-top:16px">
-      <span class="stack-pill"><i class="ti ti-table"></i>Excel VBA</span>
-      <span class="stack-pill"><i class="ti ti-api"></i>Jira REST API</span>
-      <span class="stack-pill"><i class="ti ti-bulb"></i>Aha! API</span>
-      <span class="stack-pill"><i class="ti ti-chart-pie"></i>OKR hierarchy</span>
-    </div>
   </div>
 </section>
 
@@ -411,11 +397,11 @@
               <!-- Solution -->
               <div class="okr-level" id="lvl-solution">
                 <div class="okr-level-header">
-                  <div class="level-pip" style="background:var(--blue, #7AAEE0)"></div>
+                  <div class="level-pip" style="background:var(--blue)"></div>
                   <span class="level-name">Solution</span>
                   <span class="level-pct" id="pct-solution">0%</span>
                 </div>
-                <div class="okr-bar-track"><div class="okr-bar-fill" id="bar-solution" style="background:#7AAEE0"></div></div>
+                <div class="okr-bar-track"><div class="okr-bar-fill" id="bar-solution" style="background:var(--blue)"></div></div>
               </div>
 
               <div class="cascade-arrow" id="arr2">↑ aggregated from Objectives</div>
@@ -470,6 +456,35 @@
 
     </div>
 
+  </div>
+</section>
+
+<!-- ── About (below demo) ── -->
+<section class="about">
+  <div class="about-card">
+    <h3>How it works</h3>
+    <ul>
+      <li><i class="ti ti-arrow-right"></i> User exports an Aha! epic list (with Ref IDs) into the Landing Workbook — a purpose-built Excel file set up to receive it</li>
+      <li><i class="ti ti-arrow-right"></i> VBA sends the Ref IDs to the Jira REST API, which returns story point % complete per epic</li>
+      <li><i class="ti ti-arrow-right"></i> VBA writes the returned values into the Landing Workbook, then calls the Aha! API to push % complete onto each Epic</li>
+      <li><i class="ti ti-arrow-right"></i> Aha!'s native aggregation automatically rolls the values upward — Epic → Key Result → Objective → Solution → Portfolio</li>
+      <li><i class="ti ti-arrow-right"></i> The result: real-time OKR progress without manual updates, driven entirely by story point acceptance in Jira</li>
+    </ul>
+  </div>
+  <div class="about-card">
+    <h3>Why this was needed</h3>
+    <ul>
+      <li><i class="ti ti-arrow-right"></i> Jira held the stories (units of completion) but had no OKRs</li>
+      <li><i class="ti ti-arrow-right"></i> Aha! held the OKRs and Epics but had no visibility into story-level progress</li>
+      <li><i class="ti ti-arrow-right"></i> The two tools had no native integration — this workbook became the bridge</li>
+      <li><i class="ti ti-arrow-right"></i> Once Epics were updated, Aha!'s own calculation engine handled the full hierarchy rollup automatically</li>
+    </ul>
+    <div style="margin-top:16px">
+      <span class="stack-pill"><i class="ti ti-table"></i>Excel VBA</span>
+      <span class="stack-pill"><i class="ti ti-api"></i>Jira REST API</span>
+      <span class="stack-pill"><i class="ti ti-bulb"></i>Aha! API</span>
+      <span class="stack-pill"><i class="ti ti-chart-pie"></i>OKR hierarchy</span>
+    </div>
   </div>
 </section>
 
